@@ -235,7 +235,132 @@ footer p { margin: 0 0 0.5rem; }
   .strip figure { flex-basis: 40%; }
 }
 
+/* ---------- Out of this world ---------- */
+body { overflow-x: hidden; }
+main { position: relative; z-index: 1; }
+.cosmos { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
+.nebula {
+  position: fixed; inset: -20%; z-index: 0; pointer-events: none; mix-blend-mode: screen; opacity: 0.55;
+  background:
+    radial-gradient(35% 30% at 20% 25%, rgba(255, 46, 147, 0.35), transparent 70%),
+    radial-gradient(30% 35% at 80% 60%, rgba(43, 228, 255, 0.25), transparent 70%),
+    radial-gradient(40% 30% at 50% 95%, rgba(155, 107, 255, 0.35), transparent 70%);
+  animation: drift 40s ease-in-out infinite alternate;
+}
+@keyframes drift { to { transform: rotate(8deg) scale(1.1) translate(3%, -2%); } }
+.planet {
+  position: fixed; right: -9rem; top: 55vh; width: 18rem; height: 18rem; z-index: 0; pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #FF8BC6, #9B2F8F 45%, #2A0C46 75%);
+  box-shadow: inset -30px -20px 60px rgba(0, 0, 0, 0.6), 0 0 80px rgba(255, 46, 147, 0.35);
+  opacity: 0.75;
+  animation: bob 14s ease-in-out infinite alternate;
+}
+.planet i {
+  position: absolute; inset: 42% -35%; border-radius: 50%;
+  border: 6px solid rgba(255, 201, 60, 0.55); border-left-color: transparent;
+  transform: rotate(-18deg);
+}
+@keyframes bob { to { transform: translateY(-3rem) rotate(12deg); } }
+.fx-layer { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 60; pointer-events: none; }
+
+/* Marquee gets a glassy backplate so text stays readable over stars, and a satellite in orbit */
+.marquee { background: linear-gradient(180deg, rgba(42, 15, 82, 0.88), rgba(27, 10, 54, 0.88)); backdrop-filter: blur(4px); }
+.orbit { position: absolute; inset: -14px; pointer-events: none; animation: spin 9s linear infinite; }
+.orbit i { position: absolute; top: -6px; left: 50%; font-style: normal; font-size: 1.4rem; filter: drop-shadow(0 0 8px var(--cyan)); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.quest { animation: flicker 2.4s ease-out 1 both, glitch 7s 3s infinite; }
+@keyframes glitch {
+  0%, 92%, 100% { transform: none; text-shadow: 0 0 6px #fff, 0 0 16px var(--pink), 0 0 34px var(--pink), 0 0 70px rgba(255, 46, 147, 0.8); }
+  93% { transform: translate(-3px, 1px) skewX(-8deg); text-shadow: -4px 0 var(--cyan), 4px 0 var(--pink); }
+  95% { transform: translate(3px, -1px) skewX(6deg); text-shadow: 4px 0 var(--cyan), -4px 0 var(--gold); }
+  97% { transform: none; }
+}
+
+.warp-btn {
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  margin: 1rem auto 0; padding: 0.7rem 1.3rem;
+  font: 600 1rem var(--body); color: var(--cream); cursor: pointer;
+  background: rgba(43, 228, 255, 0.08); border: 2px solid var(--cyan); border-radius: 999px;
+  box-shadow: 0 0 18px rgba(43, 228, 255, 0.35), inset 0 0 12px rgba(43, 228, 255, 0.2);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.warp-btn:hover { transform: translateY(-2px); box-shadow: 0 0 30px rgba(43, 228, 255, 0.6); }
+.warp-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.warping main { animation: shake 0.12s linear 12; }
+@keyframes shake { 50% { transform: translate(1px, -1px); } }
+
+/* Podium cards tilt like holograms */
+.podium ol { perspective: 900px; }
+.spot {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s ease-out; transform-style: preserve-3d; position: relative; overflow: hidden;
+  background: rgba(34, 17, 63, 0.92); cursor: pointer;
+}
+.spot::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: overlay;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) calc(var(--gx, 50%)), transparent 70%);
+  opacity: 0.6;
+}
+.spot.gold { animation: aura 2.6s ease-in-out infinite alternate; }
+@keyframes aura { to { box-shadow: 0 0 44px rgba(255, 201, 60, 0.6), 0 0 90px rgba(255, 46, 147, 0.3); } }
+
+/* Board rows sit on glass, not raw stars */
+.row { background: rgba(23, 10, 46, 0.82); }
+.row.hot { background: rgba(70, 14, 60, 0.85); }
+.find input { background: rgba(15, 6, 32, 0.92); }
+.climb { display: block; margin-top: 0.3rem; font-size: 0.8rem; color: var(--cyan); font-weight: 600; }
+.warm {
+  display: inline-block; margin-right: 0.4rem; padding: 0 0.45rem; border-radius: 999px;
+  font-size: 0.72rem; color: var(--night); background: var(--cyan);
+}
+footer { position: relative; }
+
+/* UFO flyby */
+.ufo-lane {
+  position: fixed; top: var(--y); left: 0; z-index: 40; pointer-events: none;
+  animation: fly 11s linear forwards;
+}
+.ufo-lane.hit { animation-play-state: paused; }
+@keyframes fly { from { transform: translateX(-140px); } to { transform: translateX(calc(100vw + 40px)); } }
+.ufo {
+  pointer-events: auto; position: relative; display: block; width: 110px; padding: 0;
+  background: none; border: 0; cursor: pointer;
+  animation: wobble 1.6s ease-in-out infinite;
+  filter: drop-shadow(0 0 14px rgba(43, 228, 255, 0.7));
+}
+.ufo svg { display: block; width: 100%; }
+.ufo:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; border-radius: 1rem; }
+@keyframes wobble { 50% { transform: translateY(-8px) rotate(-4deg); } }
+.bulb { fill: var(--gold); animation: blink 0.6s steps(2) infinite; }
+.bulb.b1 { fill: var(--pink); animation-delay: 0.2s; }
+.bulb.b2 { fill: var(--cyan); animation-delay: 0.4s; }
+@keyframes blink { 50% { opacity: 0.25; } }
+.beam {
+  position: absolute; left: 50%; top: 80%; width: 110px; height: 0; transform: translateX(-50%);
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+  background: linear-gradient(rgba(43, 228, 255, 0.75), rgba(43, 228, 255, 0));
+  transition: height 0.35s ease-out;
+}
+.ufo-lane.hit .beam { height: 220px; }
+.ufo-lane.hit .ufo { animation: zoom 1.2s 0.9s ease-in forwards; }
+@keyframes zoom { to { transform: translate(40vw, -60vh) scale(0.1) rotate(25deg); opacity: 0; } }
+
+/* Toasts */
+.toast {
+  position: fixed; left: 50%; bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)); z-index: 70;
+  transform: translateX(-50%); width: max-content; max-width: calc(100vw - 2rem);
+  padding: 0.75rem 1.1rem; border-radius: 1rem; text-align: center;
+  font-weight: 600; color: var(--cream);
+  background: rgba(23, 10, 46, 0.95); border: 2px solid var(--pink);
+  box-shadow: 0 0 30px rgba(255, 46, 147, 0.5);
+  animation: pop 0.35s cubic-bezier(.2, 1.6, .4, 1);
+}
+.toast.out { opacity: 0; transform: translate(-50%, 1rem); transition: 0.5s; }
+@keyframes pop { from { transform: translate(-50%, 2rem) scale(0.8); opacity: 0; } }
+
 @media (prefers-reduced-motion: reduce) {
-  .marquee::before, .quest { animation: none; }
+  .marquee::before, .quest, .nebula, .planet, .orbit, .spot.gold, .bulb, .ufo, .warping main { animation: none; }
+  .spot { transform: none; }
   .cta:active { transform: none; }
 }

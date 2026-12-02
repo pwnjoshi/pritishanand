@@ -25,3 +25,11 @@ The photo strip stays hidden until you add at least one.
 ## Files you'll edit
 - `src/config.js`: closing time, form link, photos
 - `src/data/snapshot.js`: saved scores (backup only)
+
+## Social share image
+`public/og-image.png` (1200x630) is what LinkedIn, WhatsApp and X show when the link is shared.
+Its source is `og/og.html`. Edit it, then re-render with Edge or Chrome:
+`msedge --headless=new --window-size=1200,630 --screenshot=public/og-image.png og/og.html`
+
+The meta tags need the site's full address. On Vercel it's filled in automatically from the production domain.
+If you add a custom domain, set `VITE_SITE_URL` (for example `https://quest.example.com`) in Vercel and redeploy.

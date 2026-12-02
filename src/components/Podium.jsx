@@ -1,10 +1,33 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { useCountUp } from "./useCountUp.js";
+import { burstFrom } from "../fx/fx.js";
+
+// Card leans toward the pointer like a hologram.
+function tilt(e) {
+  const el = e.currentTarget, b = el.getBoundingClientRect();
+  const x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
+  el.style.setProperty("--rx", `${(-y * 14).toFixed(2)}deg`);
+  el.style.setProperty("--ry", `${(x * 18).toFixed(2)}deg`);
+  el.style.setProperty("--gx", `${(x + 0.5) * 100}%`);
+}
+function untilt(e) {
+  e.currentTarget.style.setProperty("--rx", "0deg");
+  e.currentTarget.style.setProperty("--ry", "0deg");
+}
 
 function Spot({ p, index }) {
   const pts = useCountUp(p.points, 1000 + index * 250);
+  const ref = useRef(null);
+  // Jackpot burst when the leader's score finishes rolling in
+  useEffect(() => {
+    if (index !== 0) return;
+    const id = setTimeout(() => ref.current && burstFrom(ref.current, 60), 1100 + index * 250);
+    return () => clearTimeout(id);
+  }, [p.rank, index]);
   return (
-    <li className={p.rank === 1 ? "spot gold" : "spot"}>
+    <li ref={ref} className={p.rank === 1 ? "spot gold" : "spot"}
+      onPointerMove={tilt} onPointerLeave={untilt}
+      onClick={e => burstFrom(e.currentTarget, 40)}>
       <span className="badge" aria-label={`Rank ${p.rank}`}>#{p.rank}</span>
       <span className="who">{p.name}</span>
       <span className="reel" aria-label={`${p.points} points`}>

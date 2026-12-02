@@ -4,6 +4,8 @@ import Photos from "./components/Photos.jsx";
 import Podium from "./components/Podium.jsx";
 import Board from "./components/Board.jsx";
 import Chips from "./components/Chips.jsx";
+import Cosmos from "./components/Cosmos.jsx";
+import Ufo from "./components/Ufo.jsx";
 import { useLeaderboard } from "./data/useLeaderboard.js";
 import { SNAPSHOT } from "./data/snapshot.js";
 import { FORM_URL, RESULTS_DAY } from "./config.js";
@@ -15,6 +17,9 @@ export default function App() {
     : null;
 
   return (
+    <>
+    <Cosmos />
+    <Ufo />
     <main>
       <Hero playerCount={players.length} />
       <Photos />
@@ -36,5 +41,6 @@ export default function App() {
         <p>Final results on {RESULTS_DAY}. Swag ships within India only.</p>
       </footer>
     </main>
+    </>
   );
 }

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { CLOSES_AT, RESULTS_DAY } from "../config.js";
+import { burstFrom, engageWarp, toast } from "../fx/fx.js";
 
 function useCountdown(deadline) {
   const end = new Date(deadline).getTime();
@@ -22,9 +23,15 @@ const pad = n => String(n).padStart(2, "0");
 
 export default function Hero({ playerCount }) {
   const t = useCountdown(CLOSES_AT);
+  const hyperdrive = e => {
+    engageWarp(3600);
+    burstFrom(e.currentTarget, 70);
+    toast("Hyperdrive engaged. Next stop: Las Vegas.");
+  };
   return (
     <header className="hero">
       <div className="marquee">
+        <span className="orbit" aria-hidden="true"><i>🛰️</i></span>
         <p className="kicker">AWS with Pritish presents</p>
         <h1>
           <span className="reinvent">re:Invent</span>
@@ -48,6 +55,9 @@ export default function Hero({ playerCount }) {
       )}
 
       <p className="count"><b>{playerCount}</b> players on the board</p>
+      <button type="button" className="warp-btn" onClick={hyperdrive}>
+        <span aria-hidden="true">🚀</span> Engage hyperdrive
+      </button>
     </header>
   );
 }
