@@ -213,6 +213,37 @@ a:focus-visible, input:focus-visible { outline: 3px solid var(--cyan); outline-o
 .chip.cyan { --c: #0FA3C0; }
 .chip.gold { --c: #D99A00; }
 .chip.violet { --c: #6B3FD6; }
+.chip.green { --c: #138A4A; }
+.chip.void { --c: #3B3450; color: #A79FBF; }
+
+/* ---------- House rules ---------- */
+.rules { margin-top: 2.5rem; }
+.rules h3 {
+  margin: 1.6rem 0 0.4rem; font-family: var(--display); font-weight: 400;
+  font-size: 1.05rem; color: var(--gold); letter-spacing: 0.02em;
+}
+.rules h2 + h3 { margin-top: 0.25rem; }
+.rules .sub { margin: 0 0 0.9rem; color: #D8EFE6; font-size: 0.95rem; }
+.ladder {
+  list-style: none; margin: 0; padding: 0 0 0.2rem; position: relative;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.25rem;
+}
+.ladder::before { /* timeline the chips sit on */
+  content: ""; position: absolute; left: 10%; right: 10%; top: 1.6rem; height: 3px;
+  background: linear-gradient(90deg, var(--pink), var(--gold), var(--cyan), var(--violet), #3B3450);
+  border-radius: 3px;
+}
+.ladder li { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.4rem; }
+.ladder .chip { width: 3.2rem; height: 3.2rem; font-size: 0.9rem; }
+.ladder li:first-child .chip { width: 3.6rem; height: 3.6rem; margin-top: -0.2rem; box-shadow: 0 4px 0 rgba(0,0,0,.35), 0 0 18px rgba(255, 46, 147, 0.7), inset 0 0 0 3px rgba(255,255,255,.35); }
+.ladder .when { font-size: 0.78rem; font-weight: 600; line-height: 1.2; color: var(--cream); }
+.ladder .dead .when { color: #E6E0F5; opacity: 0.85; }
+.draw { margin: 0.2rem 0 0; font-size: 1rem; }
+.pips.big { display: inline-flex; margin: 0 0.5rem 0 0; vertical-align: middle; }
+.pips.big i { width: 0.8rem; height: 0.8rem; }
+.fineprint { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.5rem; font-size: 0.92rem; color: #D8EFE6; }
+.fineprint li::marker { color: var(--gold); }
+.fineprint b { color: var(--cream); }
 .chips .label { font-weight: 600; font-size: 1.02rem; }
 .fine { margin: 1.1rem 0 0; font-size: 0.92rem; color: #D8EFE6; }
 
@@ -238,9 +269,13 @@ footer p { margin: 0 0 0.5rem; }
 /* ---------- Out of this world ---------- */
 body { overflow-x: hidden; }
 main { position: relative; z-index: 1; }
-.cosmos { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
+/* Fixed decorations live in clipped layers so nothing can widen the page on phones */
+.space, .ufo-sky { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+.space { z-index: 0; }
+.ufo-sky { z-index: 40; }
+.cosmos { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
 .nebula {
-  position: fixed; inset: -20%; z-index: 0; pointer-events: none; mix-blend-mode: screen; opacity: 0.55;
+  position: absolute; inset: -20%; z-index: 0; pointer-events: none; mix-blend-mode: screen; opacity: 0.55;
   background:
     radial-gradient(35% 30% at 20% 25%, rgba(255, 46, 147, 0.35), transparent 70%),
     radial-gradient(30% 35% at 80% 60%, rgba(43, 228, 255, 0.25), transparent 70%),
@@ -249,7 +284,7 @@ main { position: relative; z-index: 1; }
 }
 @keyframes drift { to { transform: rotate(8deg) scale(1.1) translate(3%, -2%); } }
 .planet {
-  position: fixed; right: -9rem; top: 55vh; width: 18rem; height: 18rem; z-index: 0; pointer-events: none;
+  position: absolute; right: -9rem; top: 55vh; width: 18rem; height: 18rem; z-index: 0; pointer-events: none;
   border-radius: 50%;
   background: radial-gradient(circle at 30% 30%, #FF8BC6, #9B2F8F 45%, #2A0C46 75%);
   box-shadow: inset -30px -20px 60px rgba(0, 0, 0, 0.6), 0 0 80px rgba(255, 46, 147, 0.35);
@@ -318,7 +353,7 @@ footer { position: relative; }
 
 /* UFO flyby */
 .ufo-lane {
-  position: fixed; top: var(--y); left: 0; z-index: 40; pointer-events: none;
+  position: absolute; top: var(--y); left: 0; pointer-events: none;
   animation: fly 11s linear forwards;
 }
 .ufo-lane.hit { animation-play-state: paused; }

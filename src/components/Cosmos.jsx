@@ -104,10 +104,10 @@ export default function Cosmos() {
   }, []);
 
   return (
-    <>
-      <canvas ref={ref} className="cosmos" aria-hidden="true" />
-      <div className="nebula" aria-hidden="true" />
-      <div className="planet" aria-hidden="true"><i /></div>
-    </>
+    <div className="space" aria-hidden="true">
+      <canvas ref={ref} className="cosmos" />
+      <div className="nebula" />
+      <div className="planet"><i /></div>
+    </div>
   );
 }

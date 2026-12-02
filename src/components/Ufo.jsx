@@ -35,6 +35,7 @@ export default function Ufo() {
   }
 
   return (
+    <div className="ufo-sky">
     <div key={run} className={hit ? "ufo-lane hit" : "ufo-lane"} style={{ "--y": `${12 + ((run * 37) % 55)}vh` }}>
       <button ref={ref} type="button" className="ufo" onClick={abduct} aria-label="A UFO flies past. Tap it.">
         <svg viewBox="0 0 120 70" aria-hidden="true">
@@ -56,6 +57,7 @@ export default function Ufo() {
         </svg>
         <span className="beam" aria-hidden="true" />
       </button>
+    </div>
     </div>
   );
 }
