@@ -19,12 +19,13 @@ export default function Hero({ playerCount }) {
         <p className="tagline">Pritish is in Las Vegas. You’re on the board.</p>
       </div>
 
-      <p className="open-note"><span className="live-dot" aria-hidden="true" /> Points are still open. Keep commenting.</p>
-
-      <p className="count"><b>{playerCount}</b> players on the board</p>
-      <button type="button" className="warp-btn" onClick={hyperdrive}>
-        <span aria-hidden="true">🚀</span> Engage hyperdrive
-      </button>
+      <div className="status">
+        <p className="open-note"><span className="live-dot" aria-hidden="true" /> Points open</p>
+        <p className="count"><b>{playerCount}</b> players</p>
+        <button type="button" className="warp-btn" onClick={hyperdrive} aria-label="Engage hyperdrive">
+          <span aria-hidden="true">🚀</span> Warp
+        </button>
+      </div>
     </header>
   );
 }

@@ -13,7 +13,9 @@ export default function Cosmos() {
     let w, h, dpr, frame, speed = 0.0018;
     const still = reduceMotion();
     const look = { x: 0, y: 0, tx: 0, ty: 0 };
-    const N = innerWidth < 600 ? 260 : 520;
+    // Phones: fewer stars and 1x resolution. Stars don't need retina pixels and it saves battery.
+    const phone = innerWidth < 720;
+    const N = phone ? 170 : 480;
     const stars = Array.from({ length: N }, () => spawn(true));
     const comets = [];
 
@@ -25,7 +27,7 @@ export default function Cosmos() {
       };
     }
     function size() {
-      dpr = Math.min(devicePixelRatio || 1, 2);
+      dpr = phone ? 1 : Math.min(devicePixelRatio || 1, 2);
       w = innerWidth; h = innerHeight;
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

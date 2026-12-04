@@ -4,6 +4,7 @@ import { burstFrom } from "../fx/fx.js";
 
 // Card leans toward the pointer like a hologram.
 function tilt(e) {
+  if (e.pointerType !== "mouse") return; // on phones a finger drag is a scroll, not a tilt
   const el = e.currentTarget, b = el.getBoundingClientRect();
   const x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
   el.style.setProperty("--rx", `${(-y * 14).toFixed(2)}deg`);
