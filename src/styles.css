@@ -91,21 +91,15 @@ a:focus-visible, input:focus-visible { outline: 3px solid var(--cyan); outline-o
 }
 .tagline { margin: 0.9rem 0 0; font-size: 1.1rem; font-weight: 600; }
 
-.countdown { margin-top: 1.25rem; text-align: center; }
-.countdown p { margin: 0 0 0.5rem; color: var(--dim); font-weight: 600; }
-.digits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
-.digits span {
-  display: flex; flex-direction: column; align-items: center;
-  padding: 0.6rem 0 0.45rem;
-  background: #0F0620; border: 2px solid #3A1D66; border-radius: 0.75rem;
-  font-size: 0.75rem; color: var(--dim);
+.open-note {
+  display: flex; align-items: center; justify-content: center; gap: 0.55rem;
+  margin: 1.25rem 0 0; font-weight: 600; color: var(--cream);
 }
-.digits b {
-  font-family: var(--display); font-weight: 400;
-  font-size: 1.9rem; line-height: 1; color: var(--gold);
-  font-variant-numeric: tabular-nums;
+.live-dot {
+  width: 0.7rem; height: 0.7rem; border-radius: 50%; background: #39FF88;
+  box-shadow: 0 0 0 0 rgba(57, 255, 136, 0.7); animation: ping 1.6s ease-out infinite;
 }
-.closed { text-align: center; margin-top: 1.25rem; font-weight: 600; color: var(--gold); }
+@keyframes ping { to { box-shadow: 0 0 0 0.6rem rgba(57, 255, 136, 0); } }
 .count { text-align: center; margin: 1rem 0 0; color: var(--dim); }
 .count b { color: var(--cream); font-size: 1.15rem; }
 
@@ -395,7 +389,7 @@ footer { position: relative; }
 @keyframes pop { from { transform: translate(-50%, 2rem) scale(0.8); opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee::before, .quest, .nebula, .planet, .orbit, .spot.gold, .bulb, .ufo, .warping main { animation: none; }
+  .marquee::before, .quest, .live-dot, .nebula, .planet, .orbit, .spot.gold, .bulb, .ufo, .warping main { animation: none; }
   .spot { transform: none; }
   .cta:active { transform: none; }
 }

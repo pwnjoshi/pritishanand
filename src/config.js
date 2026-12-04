@@ -4,8 +4,6 @@
 // Set it in Vercel as the environment variable VITE_CSV_URL, or paste it between the quotes.
 export const CSV_URL = import.meta.env?.VITE_CSV_URL || "";
 
-// Points stop counting at this moment (IST).
-export const CLOSES_AT = "2026-12-04T23:59:00+05:30";
 export const RESULTS_DAY = "Saturday, 5 December";
 
 // Scoring rules shown in the "House rules" section. Keep these in sync with the Google Sheet settings.
