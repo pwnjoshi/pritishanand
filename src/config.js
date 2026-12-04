@@ -4,7 +4,6 @@
 // Set it in Vercel as the environment variable VITE_CSV_URL, or paste it between the quotes.
 export const CSV_URL = import.meta.env?.VITE_CSV_URL || "";
 
-export const RESULTS_DAY = "Saturday, 5 December";
 
 // Scoring rules shown in the "House rules" section. Keep these in sync with the Google Sheet settings.
 export const LUCKY_DRAW_POSTS = 5;   // different quests with a comment

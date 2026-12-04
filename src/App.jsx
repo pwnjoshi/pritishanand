@@ -8,7 +8,7 @@ import Cosmos from "./components/Cosmos.jsx";
 import Ufo from "./components/Ufo.jsx";
 import { useLeaderboard } from "./data/useLeaderboard.js";
 import { SNAPSHOT } from "./data/snapshot.js";
-import { FORM_URL, RESULTS_DAY } from "./config.js";
+import { FORM_URL } from "./config.js";
 
 export default function App() {
   const { players, source, checkedAt } = useLeaderboard();
@@ -38,7 +38,7 @@ export default function App() {
             ? `Live scores, last checked ${time} IST.`
             : `Saved scores from ${SNAPSHOT.label}.`}{" "}
         </p>
-        <p>Final results on {RESULTS_DAY}. Swag ships within India only.</p>
+        <p>Final results will be announced soon. Swag ships within India only.</p>
       </footer>
     </main>
     </>
