@@ -23,6 +23,7 @@ export const COMMENT_TIERS = [
 // Bonus points
 export const BONUSES = [
   { points: 20, label: "Repost the quest with a line of your own", tone: "gold" },
+  { points: 10, label: "Plain repost, with no line of your own", tone: "pink" },
   { points: 20, label: "Pritish uses your question in Vegas", tone: "violet" },
   { points: 5, label: "Daily winner: best comment of the day", tone: "cyan" }
 ];
