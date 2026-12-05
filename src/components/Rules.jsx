@@ -64,7 +64,10 @@ export default function Rules() {
           Streak example: comment on Quests {streakExample.join(", ").replace(/, (\d+)$/, " and $1")} and you get +{STREAK_BONUS}.
           Quests before Quest {STREAK_FROM_QUEST} don’t count toward a streak.
         </li>
-        <li>One repost per quest counts: +20 if you add a line of your own, +10 for a plain repost.</li>
+        <li>
+          <b>One repost per quest:</b> only one repost counts on each quest. Repost more than once and you get
+          the higher one: +20 if any of them has a line of your own, otherwise +10.
+        </li>
         <li>The daily winner bonus is added to the quest that winning comment was on.</li>
         <li>Comment in your own words. A beginner question counts.</li>
         <li>The Quest Masters check every comment by hand, so points can take a few hours to show up.</li>
