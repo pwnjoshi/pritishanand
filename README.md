@@ -23,7 +23,7 @@ Put Pritish's own photos in `public/photos/` and list them in `PHOTOS` in `src/c
 The photo strip stays hidden until you add at least one.
 
 ## Files you'll edit
-- `src/config.js`: closing time, form link, photos
+- `src/config.js`: scoring rules, photos
 - `src/data/snapshot.js`: saved scores (backup only)
 
 ## Social share image

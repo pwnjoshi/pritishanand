@@ -83,7 +83,7 @@ export default function Board({ players, me, setMe }) {
       {found ? (
         <>
           {!found.length && (
-            <p className="empty">No player named “{q.trim()}” yet. Check the spelling you used on the boarding pass form.</p>
+            <p className="empty">No player named “{q.trim()}” yet. Try part of your first name, or check the spelling.</p>
           )}
           <ul className="rows">
             {found.map(p => <Row key={p.name} p={p} isMe={p.name === me} picking {...rowProps} />)}

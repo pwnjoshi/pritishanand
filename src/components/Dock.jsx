@@ -1,5 +1,4 @@
 import React from "react";
-import { FORM_URL } from "../config.js";
 import { flashRow, goToSearch } from "../data/me.js";
 import { toast } from "../fx/fx.js";
 
@@ -26,9 +25,6 @@ export default function Dock({ me }) {
         <span aria-hidden="true">{me ? "📍" : "🔍"}</span>
         {me ? "Me" : "Find me"}
       </button>
-      <a className="dock-main" href={FORM_URL} target="_blank" rel="noopener noreferrer">
-        <span aria-hidden="true">🎫</span> Boarding pass
-      </a>
       <button type="button" onClick={share}>
         <span aria-hidden="true">📤</span>
         Share

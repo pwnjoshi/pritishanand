@@ -11,7 +11,6 @@ import Dock from "./components/Dock.jsx";
 import { useMe } from "./data/me.js";
 import { useLeaderboard } from "./data/useLeaderboard.js";
 import { SNAPSHOT } from "./data/snapshot.js";
-import { FORM_URL } from "./config.js";
 
 export default function App() {
   const { players, source, checkedAt } = useLeaderboard();
@@ -30,10 +29,6 @@ export default function App() {
       <Photos />
       <Podium players={players} />
       <Board players={players} me={me} setMe={setMe} />
-
-      <a className="cta" href={FORM_URL} target="_blank" rel="noopener noreferrer">
-        Get your free boarding pass
-      </a>
 
       <Rules />
 

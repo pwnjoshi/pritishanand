@@ -28,7 +28,6 @@ export const BONUSES = [
   { points: 5, label: "Daily winner: best comment of the day", tone: "cyan" }
 ];
 export const REFRESH_MINUTES = 3;
-export const FORM_URL = "https://forms.gle/3Unsj6Ynqsudvsf76";
 
 // Pritish's own re:Invent photos. Put the files in public/photos/ and list them here.
 // Example: { src: "/photos/day0-sign.jpg", caption: "Day 0 at the Vegas sign" }
