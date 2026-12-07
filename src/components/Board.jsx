@@ -19,6 +19,7 @@ function Row({ p, players, lastRank, isMe, picking, onPick }) {
             <i key={k} className={k < p.posts ? "on" : ""} />
           ))}
           {p.posts >= LUCKY_DRAW_POSTS && <em>In the lucky draw</em>}
+          {p.streak > 0 && <em className="streak" title="Streak bonus included in points">🔥 +{p.streak} streak</em>}
         </span>
         {up && (
           <span className="climb">

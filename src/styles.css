@@ -186,6 +186,8 @@ a:focus-visible, input:focus-visible, button:focus-visible { outline: 3px solid 
 .pips i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #3A2A58; }
 .pips i.on { background: var(--gold); box-shadow: 0 0 6px var(--gold); }
 .pips em { font-style: normal; font-size: 0.75rem; font-weight: 600; color: var(--gold); margin-left: 0.3rem; }
+.pips { flex-wrap: wrap; }
+.pips em.streak { color: #FF9F45; }
 .empty { color: var(--dim); text-align: center; padding: 1rem 0; }
 .legend { color: var(--dim); font-size: 0.9rem; margin: 0.9rem 0 0; }
 

@@ -23,14 +23,25 @@ export function parseCSV(text) {
   return out;
 }
 
-// Leaderboard tab columns: Rank, Name, Points, Posts commented, Lucky draw
+// Leaderboard tab columns: Rank, Name, Points, Posts commented, Streak bonus, Lucky draw.
+// Columns are found by their header name, so adding or reordering columns in the sheet won't break the site.
 export function toPlayers(rows) {
+  const head = (rows[0] || []).map(h => h.trim().toLowerCase());
+  const col = (name, fallback) => {
+    const i = head.findIndex(h => h.startsWith(name));
+    return i >= 0 ? i : fallback;
+  };
+  const c = {
+    rank: col("rank", 0), name: col("name", 1), points: col("points", 2),
+    posts: col("posts", 3), streak: col("streak", -1)
+  };
   return rows.slice(1)
     .map(r => ({
-      rank: parseInt(r[0], 10),
-      name: (r[1] || "").trim(),
-      points: parseInt(r[2], 10) || 0,
-      posts: parseInt(r[3], 10) || 0
+      rank: parseInt(r[c.rank], 10),
+      name: (r[c.name] || "").trim(),
+      points: parseInt(r[c.points], 10) || 0,
+      posts: parseInt(r[c.posts], 10) || 0,
+      streak: c.streak >= 0 ? parseInt(r[c.streak], 10) || 0 : 0
     }))
     .filter(p => p.name && !Number.isNaN(p.rank));
 }
