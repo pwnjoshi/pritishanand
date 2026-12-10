@@ -43,8 +43,8 @@ export default function MySpot({ players, me, setMe }) {
             {Array.from({ length: LUCKY_DRAW_POSTS }, (_, k) => <i key={k} className={k < p.posts ? "on" : ""} />)}
           </span>
           {left
-            ? <>{left} more {left === 1 ? "quest" : "quests"} for the lucky draw</>
-            : <b>You’re in the lucky draw</b>}
+            ? <>{left} {left === 1 ? "quest short" : "quests short"} of lucky draw eligibility</>
+            : <b>You qualified for the lucky draw</b>}
         </li>
       </ul>
 

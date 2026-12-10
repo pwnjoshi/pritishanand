@@ -18,7 +18,7 @@ function Row({ p, players, lastRank, isMe, picking, onPick }) {
           {Array.from({ length: LUCKY_DRAW_POSTS }, (_, k) => (
             <i key={k} className={k < p.posts ? "on" : ""} />
           ))}
-          {p.posts >= LUCKY_DRAW_POSTS && <em>In the lucky draw</em>}
+          {p.posts >= LUCKY_DRAW_POSTS && <em>Qualified for the lucky draw</em>}
           {p.streak > 0 && <em className="streak" title="Streak bonus included in points">🔥 +{p.streak} streak</em>}
         </span>
         {up && (
@@ -122,7 +122,7 @@ export default function Board({ players, me, setMe }) {
       )}
 
       <p className="legend">
-        The lights under each name show quests commented. Light up all {LUCKY_DRAW_POSTS} to enter the lucky draw.
+        The lights under each name show quests commented. Players who commented on at least {LUCKY_DRAW_POSTS} quests qualified for the lucky draw.
         One comment can jump you several places, so everyone is still in the race.
       </p>
     </section>

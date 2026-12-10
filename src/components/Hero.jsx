@@ -16,11 +16,11 @@ export default function Hero({ playerCount }) {
           <span className="reinvent">re:Invent</span>
           <span className="quest">Quest</span>
         </h1>
-        <p className="tagline">Pritish is in Las Vegas. You’re on the board.</p>
+        <p className="tagline">Thanks for joining the re:Invent Quest!</p>
       </div>
 
       <div className="status">
-        <p className="open-note"><span className="live-dot" aria-hidden="true" /> Points open</p>
+        <p className="open-note">Winners announced</p>
         <p className="count"><b>{playerCount}</b> players</p>
         <button type="button" className="warp-btn" onClick={hyperdrive} aria-label="Engage hyperdrive">
           <span aria-hidden="true">🚀</span> Warp

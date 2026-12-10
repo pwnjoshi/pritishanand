@@ -25,9 +25,9 @@ export default function App() {
     <Ufo />
     <main>
       <Hero playerCount={players.length} />
+      <Podium players={SNAPSHOT.players} />
       <MySpot players={players} me={me} setMe={setMe} />
       <Photos />
-      <Podium players={players} />
       <Board players={players} me={me} setMe={setMe} />
 
       <Rules />
@@ -38,7 +38,7 @@ export default function App() {
             ? `Live scores, last checked ${time} IST.`
             : `Saved scores from ${SNAPSHOT.label}.`}{" "}
         </p>
-        <p>Final results will be announced soon. Swag ships within India only.</p>
+        <p>Swag ships within India only.</p>
       </footer>
     </main>
     <Dock me={me && players.some(p => p.name === me) ? me : ""} />

@@ -43,14 +43,24 @@ export default function Podium({ players }) {
   const top = players.slice(0, 3);
   if (!top.length) return null;
   return (
-    <section className="podium" aria-labelledby="podium-title">
-      <h2 id="podium-title">Top of the Strip</h2>
+    <section className="podium winners" aria-labelledby="podium-title">
+      <h2 id="podium-title"><span aria-hidden="true">🏆 </span>Congratulations, winners!</h2>
+      <h3>Top three</h3>
       <ol>
         {top.map((p, i) => <Spot key={p.name} p={p} index={i} />)}
       </ol>
       {players.length > 3 && players[3].rank === players[2].rank && (
         <p className="tie-note">More players share this rank. See the full board below.</p>
       )}
+      <h3>Lucky draw winners</h3>
+      <ul className="draw-winners">
+        <li><span aria-hidden="true">🎟️</span> Amrita Adhikari</li>
+        <li><span aria-hidden="true">🎟️</span> Shreya Bansal</li>
+      </ul>
+      <p className="winner-follow-up">We’ll coordinate swag and share event details with the winners by email or LinkedIn.</p>
+      <button type="button" className="warp-btn" onClick={e => burstFrom(e.currentTarget, 140)}>
+        <span aria-hidden="true">🎉</span> Celebrate!
+      </button>
     </section>
   );
 }
